@@ -1,0 +1,1 @@
+ALTER TABLE "invitation" ADD COLUMN "name" text NOT NULL;
