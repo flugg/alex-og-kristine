@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { Cormorant_Garamond } from "next/font/google";
 import type { CSSProperties } from "react";
+import { AddToCalendar } from "@/components/add-to-calendar";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -220,11 +221,15 @@ export default async function Home() {
           Mer informasjon kommer på denne siden etter hvert – vi gir beskjed!
         </p>
 
+        <div className="std-rise mt-[3.5svh]" style={delay(2500)}>
+          <AddToCalendar />
+        </div>
+
         {session?.user && (
           <Link
             href="/rsvp"
-            className="std-rise mt-[3svh] border-b border-[#b8955a]/50 pb-1 text-xs uppercase tracking-[0.3em] text-[#a8864d] transition-opacity hover:opacity-70"
-            style={delay(2500)}
+            className="std-rise mt-[2.5svh] border-b border-[#b8955a]/50 pb-1 text-xs uppercase tracking-[0.3em] text-[#a8864d] transition-opacity hover:opacity-70"
+            style={delay(2700)}
           >
             Gå til RSVP
           </Link>
