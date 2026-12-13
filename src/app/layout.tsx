@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'Alex og Kristine',
-  description: 'Bryllupsside for Alex og Kristine',
+  description: 'Save the date – 7. august 2027',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

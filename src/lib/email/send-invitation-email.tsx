@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 import { render } from '@react-email/render';
 import { InvitationEmail } from '@/lib/email/templates/invitation-email';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const getResend = () => new Resend(process.env.RESEND_API_KEY);
 
 export async function sendInvitationEmail(name: string, email: string, token: string) {
   const invitationUrl = `${process.env.BETTER_AUTH_URL}/register?token=${token}`;
@@ -11,7 +11,7 @@ export async function sendInvitationEmail(name: string, email: string, token: st
     plainText: true,
   });
 
-  return await resend.emails.send({
+  return await getResend().emails.send({
     from: 'Alex & Kristine <noreply@flugg.dev>',
     replyTo: 'flugged@gmail.com',
     to: email,

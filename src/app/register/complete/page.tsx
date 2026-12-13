@@ -13,7 +13,7 @@ export default function RegisterCompletePage() {
   useEffect(() => {
     async function completeRegistration() {
       try {
-        const session = await authClient.getSession();
+        const { data: session } = await authClient.getSession();
 
         if (!session?.user) {
           setError("Ingen aktiv økt funnet. Vennligst prøv igjen.");

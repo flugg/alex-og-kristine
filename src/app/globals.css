@@ -121,3 +121,107 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ---------- Save the Date ---------- */
+.std-gold-text {
+  background: linear-gradient(
+    110deg,
+    #8a6a35 0%,
+    #b8955a 25%,
+    #f5e6b8 42%,
+    #c9a96a 50%,
+    #8a6a35 75%,
+    #b8955a 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: std-shimmer 7s ease-in-out infinite;
+}
+
+.std-gold-bg {
+  background: linear-gradient(90deg, transparent, #b8955a 30%, #e9d29a 50%, #b8955a 70%, transparent);
+}
+
+.std-rise {
+  opacity: 0;
+  animation: std-rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.std-line {
+  transform: scaleX(0);
+  animation: std-line 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* Fine art-deco rays, fading in then turning very slowly */
+.std-rays {
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+  opacity: 0;
+  animation:
+    std-fade 3s ease-out 0.3s forwards,
+    std-spin 240s linear infinite;
+}
+
+/* Crisp four-point gold stars */
+.std-sparkle {
+  position: absolute;
+  opacity: 0;
+  transform-origin: center;
+  animation: std-twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+.std-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 249, 230, 0.6) 50%,
+    transparent 60%
+  );
+  background-size: 300% 100%;
+  animation: std-sheen 10s ease-in-out 3s infinite;
+}
+
+@keyframes std-shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+@keyframes std-rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes std-line {
+  to { transform: scaleX(1); }
+}
+
+@keyframes std-fade {
+  to { opacity: 1; }
+}
+
+@keyframes std-spin {
+  to { rotate: 360deg; }
+}
+
+@keyframes std-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  50% { opacity: var(--o); transform: scale(1) rotate(90deg); }
+}
+
+@keyframes std-sheen {
+  0% { background-position: 100% 0; }
+  40%, 100% { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .std-gold-text, .std-rise, .std-line, .std-sheen {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .std-rays { animation: none; opacity: 1; }
+  .std-sparkle { animation: none; opacity: var(--o); }
+}
